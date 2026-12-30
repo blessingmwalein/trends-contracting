@@ -1,0 +1,610 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProjectStage {
+  UNSPECIFIED
+  PLANNED
+  ONGOING
+  COMPLETED
+}
+
+enum NavLocation {
+  HEADER
+  SERVICE_BAR
+  FOOTER
+}
+
+enum StepKind {
+  VALUE
+  PROCESS
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  QUOTED
+  WON
+  LOST
+  ARCHIVED
+}
+
+enum EnquiryType {
+  QUOTE
+  PLANT_HIRE
+  PROJECT
+  GENERAL
+  CAREERS
+}
+
+// ---------- Accounts (Better Auth) and permissions ----------
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  roles             UserRole[]
+  assignedEnquiries ContactEnquiry[]    @relation("assignee")
+  notes             EnquiryNote[]
+  activities        EnquiryActivity[]
+  assignmentsTo     EnquiryAssignment[] @relation("assignedTo")
+  assignmentsBy     EnquiryAssignment[] @relation("assignedBy")
+  auditLogs         AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  userId                String
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  idToken               String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+/// Shared by the login limiter (Better Auth) and the public enquiry form limiter.
+model RateLimit {
+  id          String @id @default(cuid())
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  key         String           @unique
+  name        String
+  description String?
+  permissions RolePermission[]
+  users       UserRole[]
+}
+
+model Permission {
+  id    String           @id @default(cuid())
+  key   String           @unique
+  name  String
+  roles RolePermission[]
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+}
+
+// ---------- Media ----------
+
+model MediaAsset {
+  id        String    @id @default(cuid())
+  /// Storage folder for images (holds the WebP sizes), or the object key for documents.
+  key       String    @unique
+  filename  String
+  mimeType  String
+  size      Int
+  width     Int?
+  height    Int?
+  widths    Int[]
+  title     String    @default("")
+  alt       String    @default("")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  gallery       GalleryImage[]
+  pages         Page[]
+  heroSlides    HeroSlide[]
+  banners       CallToAction[]
+  companyImages Company[]        @relation("companyImage")
+  companyLogos  Company[]        @relation("companyLogo")
+  services      Service[]
+  equipment     Equipment[]
+  projects      Project[]
+  articles      NewsArticle[]
+  team          TeamMember[]
+  clients       Client[]
+
+  @@index([createdAt])
+}
+
+model GalleryImage {
+  id          String     @id @default(cuid())
+  mediaId     String
+  sortOrder   Int        @default(0)
+  serviceId   String?
+  equipmentId String?
+  projectId   String?
+  articleId   String?
+  /// True for pictures shown on the public /gallery page.
+  siteGallery Boolean    @default(false)
+  media       MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  service   Service?     @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  equipment Equipment?   @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+  project   Project?     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  article   NewsArticle? @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@index([serviceId])
+  @@index([equipmentId])
+  @@index([projectId])
+  @@index([articleId])
+  @@index([siteGallery, sortOrder])
+}
+
+// ---------- Website content ----------
+
+model Page {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  eyebrow        String?
+  lead           String?
+  body           String        @default("")
+  imageId        String?
+  image          MediaAsset?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  seoTitle       String?
+  seoDescription String?
+  status         ContentStatus @default(PUBLISHED)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+}
+
+model HeroSlide {
+  id        String        @id @default(cuid())
+  label     String
+  eyebrow   String?
+  heading   String
+  imageId   String?
+  image     MediaAsset?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  ctaLabel  String?
+  ctaHref   String?
+  sortOrder Int           @default(0)
+  status    ContentStatus @default(DRAFT)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+}
+
+/// Full-width call-to-action banners; `slug` says where each one appears.
+model CallToAction {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  eyebrow     String?
+  heading     String
+  buttonLabel String
+  buttonHref  String
+  imageId     String?
+  image       MediaAsset?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+}
+
+model Stat {
+  id        String        @id @default(cuid())
+  value     String
+  label     String
+  sortOrder Int           @default(0)
+  status    ContentStatus @default(PUBLISHED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+}
+
+model CoreValue {
+  id          String        @id @default(cuid())
+  kind        StepKind      @default(VALUE)
+  title       String
+  description String
+  sortOrder   Int           @default(0)
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+}
+
+model Company {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  name           String
+  legalName      String?
+  tagline        String?
+  summary        String
+  body           String        @default("")
+  imageId        String?
+  logoId         String?
+  image          MediaAsset?   @relation("companyImage", fields: [imageId], references: [id], onDelete: SetNull)
+  logo           MediaAsset?   @relation("companyLogo", fields: [logoId], references: [id], onDelete: SetNull)
+  sortOrder      Int           @default(0)
+  seoTitle       String?
+  seoDescription String?
+  status         ContentStatus @default(DRAFT)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+  services       Service[]
+  projects       Project[]
+}
+
+model Service {
+  id             String           @id @default(cuid())
+  slug           String           @unique
+  title          String
+  summary        String
+  body           String           @default("")
+  quoteHint      String?
+  imageId        String?
+  image          MediaAsset?      @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  companyId      String?
+  company        Company?         @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  featured       Boolean          @default(false)
+  sortOrder      Int              @default(0)
+  seoTitle       String?
+  seoDescription String?
+  status         ContentStatus    @default(DRAFT)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  deletedAt      DateTime?
+  gallery        GalleryImage[]
+  projects       Project[]
+  enquiries      ContactEnquiry[]
+
+  @@index([status, sortOrder])
+}
+
+model EquipmentCategory {
+  id        String      @id @default(cuid())
+  slug      String      @unique
+  name      String
+  sortOrder Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  deletedAt DateTime?
+  equipment Equipment[]
+}
+
+model Equipment {
+  id             String             @id @default(cuid())
+  slug           String             @unique
+  name           String
+  categoryId     String?
+  category       EquipmentCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  summary        String
+  body           String             @default("")
+  /// [{ "label": "...", "value": "..." }] — only verified figures.
+  specs          Json               @default("[]")
+  availability   String?
+  imageId        String?
+  image          MediaAsset?        @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  featured       Boolean            @default(false)
+  sortOrder      Int                @default(0)
+  seoTitle       String?
+  seoDescription String?
+  status         ContentStatus      @default(DRAFT)
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  deletedAt      DateTime?
+  gallery        GalleryImage[]
+  enquiries      ContactEnquiry[]
+
+  @@index([status, sortOrder])
+  @@index([categoryId])
+}
+
+model ProjectCategory {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  projects  Project[]
+}
+
+model Project {
+  id             String           @id @default(cuid())
+  slug           String           @unique
+  name           String
+  categoryId     String?
+  category       ProjectCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  companyId      String?
+  company        Company?         @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  client         String?
+  location       String?
+  summary        String
+  body           String           @default("")
+  stage          ProjectStage     @default(UNSPECIFIED)
+  completionDate DateTime?
+  imageId        String?
+  image          MediaAsset?      @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  featured       Boolean          @default(false)
+  sortOrder      Int              @default(0)
+  seoTitle       String?
+  seoDescription String?
+  status         ContentStatus    @default(DRAFT)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  deletedAt      DateTime?
+  services       Service[]
+  gallery        GalleryImage[]
+
+  @@index([status, sortOrder])
+  @@index([categoryId])
+}
+
+model NewsCategory {
+  id        String        @id @default(cuid())
+  slug      String        @unique
+  name      String
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+  articles  NewsArticle[]
+}
+
+model NewsArticle {
+  id             String         @id @default(cuid())
+  slug           String         @unique
+  title          String
+  excerpt        String
+  body           String         @default("")
+  categoryId     String?
+  category       NewsCategory?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  imageId        String?
+  image          MediaAsset?    @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  publishedAt    DateTime       @default(now())
+  featured       Boolean        @default(false)
+  seoTitle       String?
+  seoDescription String?
+  status         ContentStatus  @default(DRAFT)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  deletedAt      DateTime?
+  gallery        GalleryImage[]
+
+  @@index([status, publishedAt])
+}
+
+model TeamMember {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  name           String
+  position       String
+  department     String
+  bio            String        @default("")
+  qualifications String[]
+  imageId        String?
+  image          MediaAsset?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  sortOrder      Int           @default(0)
+  status         ContentStatus @default(DRAFT)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+}
+
+model Testimonial {
+  id        String        @id @default(cuid())
+  quote     String
+  author    String
+  context   String?
+  sortOrder Int           @default(0)
+  status    ContentStatus @default(DRAFT)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+}
+
+model Client {
+  id        String        @id @default(cuid())
+  name      String
+  logoId    String?
+  logo      MediaAsset?   @relation(fields: [logoId], references: [id], onDelete: SetNull)
+  sortOrder Int           @default(0)
+  status    ContentStatus @default(PUBLISHED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+}
+
+model Faq {
+  id        String        @id @default(cuid())
+  question  String
+  answer    String
+  featured  Boolean       @default(false)
+  sortOrder Int           @default(0)
+  status    ContentStatus @default(DRAFT)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+}
+
+model NavigationItem {
+  id        String        @id @default(cuid())
+  label     String
+  href      String
+  location  NavLocation
+  sortOrder Int           @default(0)
+  status    ContentStatus @default(PUBLISHED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  deletedAt DateTime?
+
+  @@index([location, sortOrder])
+}
+
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+// ---------- Enquiries (CRM) ----------
+
+model ContactEnquiry {
+  id           String        @id @default(cuid())
+  number       Int           @unique @default(autoincrement())
+  name         String
+  company      String?
+  email        String
+  phone        String?
+  subject      String
+  type         EnquiryType   @default(GENERAL)
+  message      String
+  serviceId    String?
+  service      Service?      @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  equipmentId  String?
+  equipment    Equipment?    @relation(fields: [equipmentId], references: [id], onDelete: SetNull)
+  status       EnquiryStatus @default(NEW)
+  assignedToId String?
+  assignedTo   User?         @relation("assignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  followUpAt   DateTime?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  notes       EnquiryNote[]
+  activities  EnquiryActivity[]
+  assignments EnquiryAssignment[]
+
+  @@index([status, createdAt])
+  @@index([assignedToId])
+}
+
+model EnquiryNote {
+  id        String         @id @default(cuid())
+  enquiryId String
+  authorId  String?
+  body      String
+  createdAt DateTime       @default(now())
+  enquiry   ContactEnquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  author    User?          @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId])
+}
+
+model EnquiryActivity {
+  id        String         @id @default(cuid())
+  enquiryId String
+  actorId   String?
+  message   String
+  createdAt DateTime       @default(now())
+  enquiry   ContactEnquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  actor     User?          @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId, createdAt])
+}
+
+model EnquiryAssignment {
+  id           String         @id @default(cuid())
+  enquiryId    String
+  assignedToId String?
+  assignedById String?
+  createdAt    DateTime       @default(now())
+  enquiry      ContactEnquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  assignedTo   User?          @relation("assignedTo", fields: [assignedToId], references: [id], onDelete: SetNull)
+  assignedBy   User?          @relation("assignedBy", fields: [assignedById], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorLabel String
+  action     String
+  entityType String
+  entityId   String?
+  summary    String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+}

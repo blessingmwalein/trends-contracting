@@ -1,0 +1,18 @@
+node_modules/
+.next/
+.env
+.env.local
+src/generated/
+PICTURES/
+content/raw/
+content/text/
+content/downloads/
+test-results/
+playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+
+# Uploaded files and deployment packages
+storage/
+deploy/
+Farm House/
