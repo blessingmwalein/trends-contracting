@@ -16,3 +16,6 @@ next-env.d.ts
 storage/
 deploy/
 Farm House/
+
+# Logo source pack (the files the site uses are copied into public/ and content/)
+/trends/
