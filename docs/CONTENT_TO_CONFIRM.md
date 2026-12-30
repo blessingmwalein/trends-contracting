@@ -39,6 +39,10 @@ Added from the new photos. Please confirm:
 - That the finished houses in two of the photos are Trends work; they are captioned "Completed house near the Farm House site"
 - The wording of the project description and the new homepage slide "Built from the ground up"
 
+## Homepage video
+
+Please confirm the headline "See us at work" (Hero slides), that the company may use the video's music on the website, and that the people shown have agreed to appear.
+
 ## Drafts waiting for you (hidden from the public)
 
 | Item | What is needed | Where |

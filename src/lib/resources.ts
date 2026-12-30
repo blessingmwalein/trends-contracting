@@ -76,6 +76,7 @@ export const RESOURCES: Resource[] = [
       { name: "label", label: "Tab label", type: "text", required: true, max: 20 },
       { name: "eyebrow", label: "Small text above the headline", type: "text", max: 60 },
       { name: "imageId", label: "Background image", type: "image", required: true },
+      { name: "videoUrl", label: "Video address (optional)", type: "href", help: "An MP4 file, such as /site/video/trends-on-site.mp4 or a full https:// link. The background image shows while it loads." },
       { name: "ctaLabel", label: "Button text", type: "text", max: 30 },
       { name: "ctaHref", label: "Button link", type: "href" },
     ],

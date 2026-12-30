@@ -63,6 +63,7 @@ export const photos = {
   farmPlasterSide: ["f:Plastering/DJI_0861.jpg", "Long side of the Farm House after plastering"],
   farmHouse: ["f:Substructure/DJI_0918.jpg", "Completed house near the Farm House site"],
   farmHouses: ["f:Substructure/DJI_0912.jpg", "Two completed houses near the Farm House site"],
+  videoPoster: ["s:trends-video-poster.jpg", "Trends trucks and loaders working at a quarry"],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export type PhotoKey = keyof typeof photos;
@@ -137,6 +138,7 @@ export const pages = [
 ];
 
 export const heroSlides = [
+  { label: "On site", eyebrow: "Trends Contracting · Zimbabwe", heading: "See us at work", photo: "videoPoster" as PhotoKey, videoUrl: "/site/video/trends-on-site.mp4", ctaLabel: "Explore equipment", ctaHref: "/equipment" },
   { label: "Fleet", eyebrow: "Trends Contracting · Zimbabwe", heading: "From quarry to road", photo: "fleetLine" as PhotoKey },
   { label: "Roads", eyebrow: "Trends Contracting · Zimbabwe", heading: "Roads built to last", photo: "roller" as PhotoKey },
   { label: "Mining", eyebrow: "Trends-Earth Resources", heading: "Mining that keeps moving", photo: "excavatorDust" as PhotoKey },

@@ -241,6 +241,8 @@ model HeroSlide {
   heading   String
   imageId   String?
   image     MediaAsset?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  /// Optional MP4 that plays in place of the picture, e.g. /site/video/name.mp4
+  videoUrl  String?
   ctaLabel  String?
   ctaHref   String?
   sortOrder Int           @default(0)
