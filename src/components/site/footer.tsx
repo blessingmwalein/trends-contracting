@@ -17,10 +17,8 @@ export function Footer({ settings, links, logo, profile }: { settings: Record<st
       <div className="container-x pb-20 pt-10 md:pb-10">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <span className="mb-4 inline-block rounded-xl bg-white p-3">
-              <span className="relative block h-14 w-36">
-                <Image src={logo.src} alt={logo.alt} fill sizes="150px" className="object-contain" />
-              </span>
+            <span className="relative mb-3 block h-16 w-36">
+              <Image src={logo.src} alt={logo.alt} fill sizes="150px" className="object-contain object-left" />
             </span>
             <address className="not-italic leading-7">
               {settings.addressLine1}
