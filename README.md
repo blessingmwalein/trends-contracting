@@ -2,43 +2,37 @@
 
 The public website, plus an admin dashboard at `/admin` for editing content and photos and following up enquiries.
 
-Next.js 16 (App Router), TypeScript, Tailwind, Prisma with PostgreSQL, Better Auth, and S3-compatible file storage.
+Next.js 16 (App Router), TypeScript, Tailwind, Prisma with PostgreSQL on Neon, Better Auth. Files are stored on the server's disk.
 
 ## Run it locally
 
-You need Node.js 24, pnpm and Docker Desktop.
+You need Node.js 22 or 24 and pnpm. No Docker.
 
 ```bash
 pnpm install
-cp .env.example .env      # then fill in BETTER_AUTH_SECRET and ADMIN_*
-pnpm db:up                # PostgreSQL on port 5433, MinIO on 9000 (console 9001)
-pnpm db:deploy            # create the tables
-pnpm db:seed              # load the company content and photos (about a minute)
-pnpm admin:create         # create the first administrator
+cp .env.example .env      # then fill in the values
 pnpm dev                  # http://localhost:3000
 ```
 
-Sign in at `http://localhost:3000/admin` with `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
-
-The website's starting pictures live in `public/site/` and ship with the site. Pictures uploaded in the admin go to file storage (MinIO or R2), because a deployed site cannot write to `public/`.
-
-Seeding reads photos from `PICTURES/` and `content/site-images/`. `PICTURES/` is not committed to git because of its size, so copy it in before seeding on another machine.
-
-If pages fail with `ECONNREFUSED`, the database is not running: open Docker Desktop, then run `pnpm db:up`. Turning on "Start Docker Desktop when you sign in" (Docker settings) avoids this after a restart.
+Your local site uses whatever database `.env` points at. **If that is the live Neon database, changes made locally change the live website's content.** For safe experiments, create a branch in Neon and point `.env` at it.
 
 ## Environment variables
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public address of the site, no trailing slash. Used for sign-in, canonical links and the sitemap |
-| `DATABASE_URL` | PostgreSQL connection used by the site |
-| `DIRECT_URL` | Unpooled connection used for migrations |
+| `NEXT_PUBLIC_SITE_URL` | Public address of the site, no trailing slash. Fixed into the build |
+| `DATABASE_URL` | Neon pooled connection |
+| `DIRECT_URL` | The same address without `-pooler`, used for migrations |
 | `BETTER_AUTH_SECRET` | Signs sessions. Generate: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` |
-| `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | File storage |
-| `NEXT_PUBLIC_MEDIA_URL` | Public base address that uploaded files are served from |
-| `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` | Only read by `pnpm admin:create`. Password of 12 or more characters |
+| `UPLOAD_DIR` | Folder for files uploaded in the admin. Defaults to `storage/uploads` |
+| `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` | Only read by `pnpm admin:create` |
 
-`NEXT_PUBLIC_*` values are fixed at build time, so redeploy after changing them.
+## Where pictures live
+
+- `public/site/`: the website's starting pictures. They ship with the site.
+- `UPLOAD_DIR`: everything uploaded in the admin. **Back this folder up**; it exists only on the server.
+
+Pictures uploaded on your computer are saved on your computer. If your computer and the live site share a database, the live site will not have those files. Upload on the live admin.
 
 ## Database
 
@@ -46,92 +40,59 @@ The schema is in `prisma/schema.prisma`.
 
 | Command | Use |
 | --- | --- |
-| `pnpm db:migrate` | After editing the schema (development). Follow with `pnpm prisma generate` |
-| `pnpm db:deploy` | Apply existing migrations (any environment) |
-| `pnpm db:seed` | Load starting content. Re-running does not overwrite edits |
+| `pnpm db:migrate` | After editing the schema. Use a Neon branch. Follow with `pnpm prisma generate` |
+| `pnpm db:deploy` | Apply existing migrations |
+| `pnpm db:seed` | Load starting content into an empty database |
+| `pnpm admin:create` | Create a Super Admin, or restore one |
 
-Run it once, at setup. Running it again later **brings back** seeded pages, services, equipment, projects, articles and team members that were deleted in the admin. To remove something for good while still re-seeding, unpublish it instead of deleting it.
+The live database has already been set up. Running the seed again brings back seeded pages, services, projects and team members that were deleted in the admin. Seeding needs `PICTURES/`, `content/site-images/` and `Farm House/`.
 
-## Administrators
+## Deploy to cPanel
 
-- `pnpm admin:create` creates a Super Admin, or restores the role and reactivates the account if the email exists. It does not change an existing password.
-- Add other people under **Users**. Roles: **Super Admin** (everything), **Content Admin** (content, media, settings), **Enquiry Manager** (enquiries).
-- There is no "forgot password" email. A Super Admin sets a new password on the user's page.
-- Change the generated local password before reusing it anywhere.
+Your hosting plan needs **Setup Node.js App** with Node 20.19, 22.12 or newer, and must allow outgoing connections to Neon (port 5432).
 
-## Deploy: Vercel, Neon and Cloudflare R2
-
-Vercel's free Hobby plan does not allow commercial use, so budget for Pro.
-
-### 1. Database (Neon)
-
-Create a project. Copy the **pooled** connection string to `DATABASE_URL` and the **direct** one to `DIRECT_URL`.
-
-### 2. File storage (Cloudflare R2)
-
-1. Create a bucket.
-2. Connect a public custom domain to it, such as `media.trendscontracting.co.zw`. That address is `NEXT_PUBLIC_MEDIA_URL`.
-3. Create an API token with read and write access to the bucket.
-4. Set `S3_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com`, `S3_REGION=auto`, `S3_FORCE_PATH_STYLE=true`.
-5. Add this CORS policy, or uploads from the admin will fail:
-
-```json
-[
-  {
-    "AllowedOrigins": ["https://trendscontracting.co.zw"],
-    "AllowedMethods": ["PUT"],
-    "AllowedHeaders": ["content-type"],
-    "MaxAgeSeconds": 3600
-  }
-]
-```
-
-List every address the admin is used from (for example the `www` one too).
-
-### 3. Load the database and storage
-
-Run this once from a computer that has `PICTURES/`. Seeding rewrites the starting pictures in `public/site/`; deploy the copy in the repository with them. Put the production values in `.env` (keep a copy of your local one), then:
+### 1. Build the package on your computer
 
 ```bash
-pnpm db:deploy
-pnpm db:seed
-pnpm admin:create
+node scripts/package-cpanel.mjs https://trendscontracting.co.zw
 ```
 
-Restore your local `.env` afterwards.
+This creates `deploy/`. The address is fixed into the build, so use the real one. Stop `pnpm dev` first if the build runs out of memory.
 
-### 4. Website (Vercel)
+### 2. Create the application in cPanel
 
-1. Import the repository. The defaults for Next.js and pnpm work.
-2. Add all the variables above except `ADMIN_*`.
-3. Deploy, then add the domain.
+1. **Setup Node.js App** → Create Application. Mode: Production. Application root: for example `trends`. Startup file: `server.cjs`.
+2. Zip the **contents** of `deploy/`, upload the zip to the application root with File Manager and extract it. Include hidden folders (`.next`).
+3. Add the environment variables: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`, `UPLOAD_DIR`.
+4. Set `UPLOAD_DIR` to a folder **outside** the application root, such as `/home/<account>/trends-uploads`, so updates cannot remove it.
+5. Click **Run NPM Install**, then **Restart**.
 
-Sign-in only works on the address in `NEXT_PUBLIC_SITE_URL`, so expect it to be refused on preview deployments.
+Use a new `BETTER_AUTH_SECRET` for the live site.
 
-For later schema changes, run `pnpm db:deploy` against production before deploying the code that needs them.
+### 3. Updating the site
 
-### 5. Switching the domain
+Build a new package, delete the old `.next` folder on the server, upload and extract, run NPM Install if `package.json` changed, then restart. For schema changes, run `pnpm db:deploy` first.
+
+### 4. Switching the domain
 
 - Back up the old WordPress site and its email settings first.
-- Change only the website DNS records. **Keep the MX records**, or company email will stop.
-- Old page addresses redirect to the new ones (see `next.config.ts`).
+- If WordPress is on the same cPanel account, the Node app takes over the domain. **Email accounts and MX records must stay as they are.**
+- If the hosting changes, change only the website DNS records and keep the MX records.
 
 ## Checks
 
 ```bash
 pnpm typecheck && pnpm lint && pnpm test
-pnpm build
-pnpm test:e2e                        # needs the local database, storage, seed and admin
-node scripts/check-site.mjs shots    # with the site running: links, errors, layout, screenshots
+pnpm test:e2e      # after `pnpm build`, against a test database only
 ```
 
-Run the end-to-end tests against a local database only. They create and then remove `E2E` records, clear the sign-in rate limit, and leave entries in the audit log. Because they remove records directly, a cached page can still list one for up to an hour; delete `.next/cache` and restart to clear it.
+The end-to-end tests create and delete records, so they refuse to run unless `DATABASE_URL` is local. To use a Neon test branch, set `E2E_ALLOW_REMOTE=1`. Never set it for the live database. The upload test also needs `PICTURES/`.
 
 ## Things to know
 
-- **Enquiries are not emailed.** They are stored and shown in the admin, so someone needs to check it.
-- Public pages are cached and refresh when content is saved in the admin. Changes made straight in the database appear within an hour.
-- Images up to 30 MB and PDFs up to 20 MB can be uploaded. Images are resized and stripped of location data.
-- If MinIO misbehaves locally, refresh the image with `docker compose pull`.
-- Content the company still needs to confirm is listed in [docs/CONTENT_TO_CONFIRM.md](docs/CONTENT_TO_CONFIRM.md).
+- **Enquiries are not emailed.** They appear in the admin, so someone needs to check it.
+- There is no "forgot password" email. A Super Admin sets a new password under **Users**.
+- Pages are cached and refresh when content is saved in the admin. Changes made straight in the database appear within an hour.
+- Images up to 30 MB and PDFs up to 20 MB can be uploaded. Images are resized and location data is removed. If large uploads fail on the server, ask the host to raise the request size limit.
+- Content still to be confirmed by the company is in [docs/CONTENT_TO_CONFIRM.md](docs/CONTENT_TO_CONFIRM.md).
 # trends-contracting

@@ -1,5 +1,5 @@
 import { FilterGrid } from "@/components/site/filter-grid";
-import { PageHero } from "@/components/site/ui";
+import { ListingHero } from "@/components/site/listing-hero";
 import { pageMeta } from "@/lib/metadata";
 import { formatDate } from "@/lib/utils";
 import { getArticles } from "@/server/queries";
@@ -10,7 +10,7 @@ export default async function NewsPage() {
   const articles = await getArticles();
   return (
     <>
-      <PageHero eyebrow="Newsroom" title="Company updates" />
+      <ListingHero slug="news" eyebrow="Newsroom" title="Company updates" />
       <div className="container-x py-14">
         <FilterGrid
           search

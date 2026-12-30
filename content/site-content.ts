@@ -127,6 +127,13 @@ export const pages = [
   },
   { slug: "vision", title: "Our vision", paragraphs: ["To be a leading diversified African business group delivering infrastructure, construction and resource solutions."] },
   { slug: "mission", title: "Our mission", paragraphs: ["To deliver safe, reliable and cost-effective services through skilled people, well-maintained equipment and disciplined project management."] },
+  // Headings and header pictures of the listing pages.
+  { slug: "contact", title: "Contact us", eyebrow: "Get in touch", photo: "crewYard" as PhotoKey, lead: "Tell us what you need and where. Our team will come back to you with a quote." },
+  { slug: "news", title: "Company updates", eyebrow: "Newsroom", photo: "quarryYard" as PhotoKey },
+  { slug: "team", title: "Our team", eyebrow: "Our people", photo: "quarryFleet" as PhotoKey },
+  { slug: "gallery", title: "Gallery", eyebrow: "On site", photo: "quarryBlast" as PhotoKey },
+  { slug: "faqs", title: "Frequently asked questions", eyebrow: "Before you hire", photo: "loaderTipper" as PhotoKey },
+  { slug: "companies", title: "Our companies", eyebrow: "Trends Group", photo: "cementPlant" as PhotoKey },
 ];
 
 export const heroSlides = [

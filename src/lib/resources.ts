@@ -97,7 +97,7 @@ export const RESOURCES: Resource[] = [
   {
     key: "pages", singular: "Page section", plural: "Page text", group: "Website", model: "page", permission: "content.manage",
     titleField: "title", publishable: true, sortable: false,
-    fixedSlugs: ["home-story", "about", "mission-vision-values", "vision", "mission"],
+    fixedSlugs: ["home-story", "about", "mission-vision-values", "vision", "mission", "contact", "news", "team", "gallery", "faqs", "companies"],
     fields: [
       { name: "title", label: "Heading", type: "text", required: true, max: 100 },
       slug,

@@ -86,5 +86,5 @@ describe("rate limit", () => {
     for (let i = 0; i < 3; i++) expect(await takeToken(key, 3, 1000, now)).toBe(true);
     expect(await takeToken(key, 3, 1000, now + 10)).toBe(false);
     expect(await takeToken(key, 3, 1000, now + 2000)).toBe(true);
-  });
+  }, 60_000); // several round trips to a hosted database
 });

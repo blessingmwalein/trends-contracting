@@ -14,7 +14,7 @@ export function Footer({ settings, links, logo, profile }: { settings: Record<st
 
   return (
     <footer className="bg-black text-white">
-      <div className="container-x py-10">
+      <div className="container-x pb-20 pt-10 md:pb-10">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <span className="relative mb-3 block h-16 w-36">
@@ -50,9 +50,6 @@ export function Footer({ settings, links, logo, profile }: { settings: Record<st
           </div>
           <div className="flex flex-col items-start gap-4">
             <PillLink href="/contact">Request a quote</PillLink>
-            <a href="#top" className="font-bold hover:text-accent">
-              Back to top ↑
-            </a>
           </div>
         </div>
         <nav aria-label="Footer" className="mt-8">

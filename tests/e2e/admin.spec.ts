@@ -103,7 +103,7 @@ test("a large photo uploads, is resized, and can be reused then protected from d
 
   const media = await db.mediaAsset.findFirstOrThrow({ where: { filename: imageName } });
   expect(media.widths).toEqual([480, 960, 1600, 2400]);
-  const served = await page.request.get(`${process.env.NEXT_PUBLIC_MEDIA_URL}/${media.key}/960.webp`);
+  const served = await page.request.get(`/uploads/${media.key}/960.webp`);
   expect(served.status()).toBe(200);
 
   await open(page, "/admin/services/new");
@@ -188,6 +188,14 @@ test("each role is kept to its own area", async ({ page, browser }) => {
     await other.goto(user.allowed);
     await expect(other).toHaveURL(/\/admin\/login/);
     await context.close();
+  }
+});
+
+test("uploading needs a signed-in administrator, and only generated file names are served", async ({ request, baseURL }) => {
+  const upload = await request.post("/api/upload?filename=x.jpg", { headers: { "Content-Type": "image/jpeg", Origin: baseURL! }, data: Buffer.from("x") });
+  expect(upload.status()).toBe(403);
+  for (const url of ["/uploads/..%2F..%2F.env", "/uploads/media/nothing/960.webp"]) {
+    expect((await request.get(url)).status()).toBe(404);
   }
 });
 

@@ -1,4 +1,5 @@
-import { FaqList, PageHero, PillLink } from "@/components/site/ui";
+import { ListingHero } from "@/components/site/listing-hero";
+import { FaqList, PillLink } from "@/components/site/ui";
 import { pageMeta } from "@/lib/metadata";
 import { getFaqs } from "@/server/queries";
 
@@ -14,7 +15,7 @@ export default async function FaqsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <PageHero eyebrow="Before you hire" title="Frequently asked questions" />
+      <ListingHero slug="faqs" eyebrow="Before you hire" title="Frequently asked questions" />
       <div className="container-x py-14">
         {faqs.length ? <FaqList faqs={faqs} /> : <p className="text-muted">No questions published yet.</p>}
         <PillLink href="/contact" className="mt-10">Ask us something else</PillLink>

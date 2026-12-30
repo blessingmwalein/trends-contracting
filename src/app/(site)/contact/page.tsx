@@ -1,5 +1,6 @@
 import { EnquiryForm } from "@/components/site/enquiry-form";
-import { PageHero, SectionHeading } from "@/components/site/ui";
+import { ListingHero } from "@/components/site/listing-hero";
+import { SectionHeading } from "@/components/site/ui";
 import { pageMeta } from "@/lib/metadata";
 import { getEquipmentList, getServices, getSettings } from "@/server/queries";
 
@@ -15,7 +16,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
   return (
     <>
-      <PageHero eyebrow="Get in touch" title="Contact us" lead="Tell us what you need and where. Our team will come back to you with a quote." />
+      <ListingHero slug="contact" eyebrow="Get in touch" title="Contact us" lead="Tell us what you need and where. Our team will come back to you with a quote." />
       <div className="container-x grid gap-14 py-14 lg:grid-cols-[1fr_1.6fr]">
         <div className="space-y-7">
           {[

@@ -1,4 +1,5 @@
-import { Card, PageHero, SectionHeading } from "@/components/site/ui";
+import { ListingHero } from "@/components/site/listing-hero";
+import { Card, SectionHeading } from "@/components/site/ui";
 import { pageMeta } from "@/lib/metadata";
 import { getTeam } from "@/server/queries";
 
@@ -9,7 +10,7 @@ export default async function TeamPage() {
   const departments = [...new Set(team.map((m) => m.department))];
   return (
     <>
-      <PageHero eyebrow="Our people" title="Our team" />
+      <ListingHero slug="team" eyebrow="Our people" title="Our team" />
       <div className="container-x space-y-16 py-14">
         {departments.map((department) => (
           <section key={department}>

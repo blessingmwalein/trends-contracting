@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { BackToTop } from "@/components/site/back-to-top";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { mediaUrl } from "@/lib/media";
@@ -43,6 +44,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Header links={at("HEADER")} serviceLinks={at("SERVICE_BAR")} logo={logo} />
       <main id="main">{children}</main>
       <Footer settings={settings} links={at("FOOTER")} logo={logo} profile={profile ? mediaUrl(profile) : undefined} />
+      <BackToTop />
     </div>
   );
 }
