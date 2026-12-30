@@ -22,8 +22,8 @@ export function Header({ links, serviceLinks, logo }: { links: NavLink[]; servic
   const active = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-40 text-white">
-      <div className="bg-black">
+    <header className="sticky top-0 z-40 text-white shadow-sm">
+      <div className="bg-white text-ink">
         <div className="flex h-[5.75rem] items-center justify-between gap-6 px-5 lg:px-[3.4vw]">
           <Link href="/" className="relative block h-14 w-36 shrink-0">
             <Image src={logo.src} alt={logo.alt} fill sizes="150px" priority className="object-contain object-left" />
@@ -43,7 +43,7 @@ export function Header({ links, serviceLinks, logo }: { links: NavLink[]; servic
             <PillLink href="/contact" className="hidden sm:inline-flex">
               Get a quote
             </PillLink>
-            <button type="button" className="grid size-11 place-items-center rounded-full border border-white/30 xl:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+            <button type="button" className="grid size-11 place-items-center rounded-full border border-ink/25 xl:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
               {open ? <X aria-hidden /> : <Menu aria-hidden />}
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
             </button>
@@ -65,10 +65,10 @@ export function Header({ links, serviceLinks, logo }: { links: NavLink[]; servic
         </nav>
       )}
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="absolute inset-x-0 top-[5.75rem] max-h-[calc(100dvh-5.75rem)] overflow-y-auto border-t border-white/10 bg-black px-5 pb-8 xl:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="absolute inset-x-0 top-[5.75rem] max-h-[calc(100dvh-5.75rem)] overflow-y-auto border-t border-line bg-white px-5 text-ink shadow-lg pb-8 xl:hidden">
           <ul>
             {links.map((l) => (
-              <li key={l.href} className="border-b border-white/10">
+              <li key={l.href} className="border-b border-line">
                 <Link href={l.href} onClick={() => setOpen(false)} className={cn("block py-4 text-lg font-bold", active(l.href) && "text-accent")}>
                   {l.label}
                 </Link>

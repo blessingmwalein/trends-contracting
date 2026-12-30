@@ -31,9 +31,9 @@ export function AdminShell({ groups, user, children }: { groups: NavGroup[]; use
     <div className="min-h-dvh bg-neutral-50 lg:pl-64">
       {open && <button type="button" aria-label="Close menu" className="fixed inset-0 z-30 bg-black/40 lg:hidden" onClick={() => setOpen(false)} />}
       <aside className={cn("fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-neutral-950 text-neutral-200 transition-transform lg:translate-x-0", open ? "translate-x-0" : "-translate-x-full max-lg:invisible")}>
-        <div className="flex items-center justify-between px-5 py-4">
+        <div className="flex items-center justify-between bg-white px-5 py-3 text-neutral-900">
           <Link href="/admin" className="relative block h-11 w-32">
-            <Image src="/logo-white.webp" alt="Trends admin" fill sizes="130px" className="object-contain object-left" />
+            <Image src="/logo.webp" alt="Trends admin" fill sizes="130px" className="object-contain object-left" />
           </Link>
           <button type="button" className="lg:hidden" onClick={() => setOpen(false)}>
             <X aria-hidden />

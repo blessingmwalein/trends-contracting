@@ -269,7 +269,7 @@ export const SETTING_FIELDS: { group: string; fields: Field[] }[] = [
     fields: [
       { name: "companyName", label: "Company name", type: "text", required: true, max: 80 },
       { name: "siteTitle", label: "Website title", type: "text", required: true, max: 80 },
-      { name: "logoMediaId", label: "Logo (for dark backgrounds)", type: "image" },
+      { name: "logoMediaId", label: "Logo (for light backgrounds)", type: "image" },
     ],
   },
   {

@@ -74,7 +74,6 @@ async function seedContent() {
 
   const settings = {
     ...c.settings,
-    logoMediaId: await media("s:trends-contracting-logo-white.webp", "Trends Contracting Zimbabwe"),
     profileMediaId: await media("s:company-profile.pdf", "Trends Group company profile"),
   };
   for (const [key, value] of Object.entries(settings)) await db.siteSetting.upsert({ where: { key }, update: {}, create: { key, value } });

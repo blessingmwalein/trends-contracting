@@ -21,7 +21,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   await connection();
   const [settings, navigation] = await Promise.all([getSettings(), getNavigation()]);
   const [custom, profile] = await Promise.all([getMedia(settings.logoMediaId ?? ""), getMedia(settings.profileMediaId ?? "")]);
-  const logo = { src: custom ? mediaUrl(custom, 480) : "/logo-white.webp", alt: settings.siteTitle ?? "Trends Contracting" };
+  const logo = { src: custom ? mediaUrl(custom, 480) : "/logo.webp", alt: settings.siteTitle ?? "Trends Contracting" };
   const at = (location: string) => navigation.filter((n) => n.location === location).map((n) => ({ label: n.label, href: n.href }));
 
   const organisation = {
