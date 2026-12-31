@@ -12,6 +12,7 @@ export const photos = {
   fleetAerial: [`p:${PIC} 12.50.39 26.jpg`, "Aerial view of the Trends tipper truck fleet"],
   tipping: ["p:trends (1).jpg", "Tipper truck offloading material on site"],
   loadingQuarry: [`p:${PIC} 12.47.29 2.jpg`, "Excavator loading a Trends mine dump truck in a quarry"],
+  dumpLoading: [`p:${PIC} 12.47.29 18.jpg`, "Excavator loading a Trends mine dump truck"],
   dumpFront: [`p:${PIC} 12.47.29 17.jpg`, "Mine dump truck being loaded by an excavator"],
   dumpSide: [`p:${PIC} 12.47.29 19.jpg`, "Trends Shantui SK90A-C6 mine dump truck"],
   dumpFront2: ["p:alive-0552.jpg", "Mine dump truck at the loading face"],
@@ -126,6 +127,7 @@ export const pages = [
 ];
 
 export const heroSlides = [
+  { label: "Trends", eyebrow: "Trends Africa", heading: "Contracting, Construction & Mining solutions", photo: "dumpLoading" as PhotoKey, ctaLabel: "Our companies", ctaHref: "/companies" },
   { label: "On site", eyebrow: "Trends Africa", heading: "See us at work", photo: "videoPoster" as PhotoKey, videoUrl: "/site/video/trends-on-site.mp4", ctaLabel: "Explore equipment", ctaHref: "/equipment" },
   { label: "Fleet", eyebrow: "Trends Contracting", heading: "From quarry to road", photo: "fleetLine" as PhotoKey },
   { label: "Roads", eyebrow: "Trends Construction", heading: "Roads built to last", photo: "roller" as PhotoKey },
