@@ -3,7 +3,7 @@ import { FilterGrid } from "@/components/site/filter-grid";
 import { Hero } from "@/components/site/hero";
 import { Card, cardGrid, Eyebrow, FaqList, NewsRows, Photo, PillLink, SectionHeading } from "@/components/site/ui";
 import { cn } from "@/lib/utils";
-import { getArticles, getBanner, getEquipmentList, getFaqs, getHeroSlides, getPage, getProjects, getServices, getStats } from "@/server/queries";
+import { getArticles, getBanner, getCompanies, getEquipmentList, getFaqs, getHeroSlides, getPage, getProjects, getStats } from "@/server/queries";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -29,11 +29,11 @@ async function Banner({ slug, align = "left" }: { slug: string; align?: "left" |
 }
 
 export default async function HomePage() {
-  const [slides, story, stats, services, equipment, projects, articles, faqs] = await Promise.all([
+  const [slides, story, stats, companies, equipment, projects, articles, faqs] = await Promise.all([
     getHeroSlides(),
     getPage("home-story"),
     getStats(),
-    getServices(),
+    getCompanies(),
     getEquipmentList(),
     getProjects(),
     getArticles(),
@@ -76,15 +76,13 @@ export default async function HomePage() {
       <section className="container-x py-16 md:py-20">
         <SectionHeading eyebrow="Our capabilities" title="Our services" />
         <div className={cn(cardGrid, "mt-8")}>
-          {featured(services, 6).map((s) => (
-            <Card key={s.id} href={`/services/${s.slug}`} title={s.title} text={s.summary} media={s.image} />
+          {companies.map((c) => (
+            <Card key={c.id} href={`/companies/${c.slug}`} title={c.name} text={c.summary} media={c.image} />
           ))}
         </div>
-        {services.length > 6 && (
-          <PillLink href="/services" className="mt-10">
-            All services
-          </PillLink>
-        )}
+        <PillLink href="/services" className="mt-10">
+          All services
+        </PillLink>
       </section>
 
       <Banner slug="home-fleet" />

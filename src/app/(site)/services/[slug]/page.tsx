@@ -19,7 +19,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const [featured, ...related] = service.projects;
   return (
     <>
-      <DetailIntro back={{ href: "/services", label: "All services" }} eyebrow={service.company?.name ?? "Trends Zimbabwe"} title={service.title} media={service.image}>
+      <DetailIntro back={{ href: "/services", label: "All services" }} eyebrow={service.company?.name ?? "Trends Africa"} title={service.title} media={service.image}>
         <p className="mt-6 max-w-xl text-muted">{service.summary}</p>
         {service.body && <div className="rich-text mt-4 max-w-xl text-muted" dangerouslySetInnerHTML={{ __html: service.body }} />}
         {service.quoteHint && (

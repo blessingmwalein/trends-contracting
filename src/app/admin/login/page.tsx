@@ -11,7 +11,7 @@ export default async function LoginPage() {
     <main className="grid min-h-dvh place-items-center bg-neutral-950 p-5">
       <div className="w-full max-w-sm rounded-2xl bg-background p-8">
         <span className="relative mb-6 block h-16 w-44">
-          <Image src="/logo-africa.webp" alt="Trends Contracting" fill sizes="180px" className="object-contain object-left" priority />
+          <Image src="/logo-africa.webp" alt="Trends Africa" fill sizes="180px" className="object-contain object-left" priority />
         </span>
         <h1 className="mb-6 text-xl font-bold">Sign in to the dashboard</h1>
         <LoginForm />

@@ -17,7 +17,7 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
   if (!company) notFound();
   return (
     <>
-      <PageHero eyebrow="Trends Group company" title={company.name} lead={company.summary} media={company.image} />
+      <PageHero eyebrow="Trends Africa company" title={company.name} lead={company.summary} media={company.image} />
       <div className="container-x py-14">
         <BackLink href="/companies">All companies</BackLink>
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.5fr_1fr]">

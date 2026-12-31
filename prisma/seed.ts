@@ -74,7 +74,7 @@ async function seedContent() {
 
   const settings = {
     ...c.settings,
-    profileMediaId: await media("s:company-profile.pdf", "Trends Group company profile"),
+    profileMediaId: await media("s:company-profile.pdf", "Trends company profile"),
   };
   for (const [key, value] of Object.entries(settings)) await db.siteSetting.upsert({ where: { key }, update: {}, create: { key, value } });
 
@@ -112,7 +112,7 @@ async function seedContent() {
     await db.service.create({
       data: {
         slug: s.slug, title: s.title, summary: s.summary, body: html(s.paragraphs) + (extras.service[s.slug] ?? ""), quoteHint: s.hint, featured: !!s.featured,
-        sortOrder, status: published, companyId: companyId[s.company], imageId: await photo(s.photo), gallery: await gallery(s.gallery),
+        sortOrder, status: s.draft ? ("DRAFT" as const) : published, companyId: companyId[s.company], imageId: await photo(s.photo), gallery: await gallery(s.gallery),
       },
     });
   }

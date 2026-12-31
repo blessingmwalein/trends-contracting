@@ -70,3 +70,33 @@ This was written for the new design and did not come from the old site:
 ## Left out on purpose
 
 Template text from the old site was not carried over, including "Award Winning", "Certified consultants" and the sample skill bars. Tell us if any of these claims are true and you want them shown.
+
+## Website review of 31 December 2026
+
+Applied: Trends Africa as the group name; vision, mission, values and service wording from the 2026 profile; team titles and biographies from the profile; the two profile phone numbers (the three older numbers were removed).
+
+### Confirm before publishing the new company profile PDF
+- Botswana: the certificate on PDF p. 25 says Trends Contracting Africa Proprietary Limited was removed from the register on 1 October 2026. Confirm the registration, the Gaborone postal address, any local number and the "2 countries" figure.
+- The website download is still the old 20-page Trends Contracting profile.
+
+### Project credits and facts
+- Chinhoyi Gandhi Mall: who did the 2025 work? The page says "Trends Africa" in the text and "Trends Construction" as delivering company.
+- Khaya Quarry Mine: who supplied equipment and who ran mining operations? Still credited to Trends Contracting.
+- Fossil: site and scope; were property, haulage and road works separate contracts?
+- Harare–Beitbridge Road: check the added scope against the project record.
+- Road stabilisation is now listed under Trends Construction. Confirm the lead team. Confirm the lead team for industrial process design too.
+- Northgate, the "20+ projects" figure and the three client testimonials.
+- Date of the logistics article (19 December 2022), given the 2023 start year.
+- Client spellings: the site has Turnall, Yakhak Bricks, Rennon Bricks; the profile has Turnal, Yakhah bricks, Renon Bricks.
+
+### Taken down until confirmed
+- "Mine development" and "Mineral exploration" services (saved as drafts).
+- The Elvington Dump processing mention: confirm project stage and permission to name it.
+
+### Team and contacts
+- Alec Kudubva and Thelma Chingombe are on the website but not in the profile. Still with the company?
+- Should fredn@ and stalinm@trendscontracting.co.zw (PDF p. 26) be public? They are not on the site.
+- Are dump trucks and cargo trucks available for hire? If so, add them to Plant & Equipment.
+
+### Spelling in the profile, published as written
+"Intergrated", "effieciency", "effiecient", "suppresion", "Artisinal", "processing ,", "Bacheloer", "perfomance", "competetive", "instituitions", "constraction", "Resoruce", "mantain", "succesfully", "structurall", "16years".

@@ -69,15 +69,15 @@ export const photos = {
 export type PhotoKey = keyof typeof photos;
 
 export const settings: Record<string, string> = {
-  companyName: "Trends Contracting",
-  siteTitle: "Trends Contracting Zimbabwe",
+  companyName: "Trends Africa",
+  siteTitle: "Trends Africa",
   seoDescription:
-    "Trends is a diversified African business group operating across contracting, construction and mining through three companies: Trends Contracting, Trends-Earth Resources and Trends Construction.",
+    "Trends Africa is a performance based African Contracting, Construction and Mining Firm.",
   addressLine1: "7 Pringle Road, Greendale",
   addressLine2: "Harare, Zimbabwe",
   secondaryOffice: "P O Box 602430, Gaborone, Botswana",
-  phone: "+263 780 352 589",
-  otherPhones: "+263 8677 212216, +263 780 120 133, +263 777 431 831, +263 77 314 1137",
+  phone: "+263 8677 212216",
+  otherPhones: "+263 780 352 589",
   email: "info@trendscontracting.co.zw",
   whatsapp: "+263 780 352 589",
   businessHours: "Monday – Friday, 08:00 – 16:30",
@@ -95,53 +95,41 @@ export const pages = [
   {
     slug: "home-story",
     title: "Our Story",
-    eyebrow: "Your project. Our commitment.",
+    eyebrow: "Your Vision, our Commitment",
     photo: "loadingQuarry" as PhotoKey,
     paragraphs: [
-      "Trends began in Harare in 2023 with a contracting business. Today, our three companies bring plant, transport and construction expertise to projects across Zimbabwe. From moving quarry materials for Northgate to supporting work on the Harare–Beitbridge Road, our teams help clients get equipment and materials where they need them.",
+      "Trends Africa brings together three specialist teams in contracting, construction and mining. Trends Contracting hires out plant and equipment, prepares sites and moves materials. Trends Construction builds roads, homes, commercial properties and industrial facilities. Trends Earth Resources supports mining operations with drilling and blasting, ore and waste haulage, and material processing.",
+      "By bringing the right people and equipment to each site, we help clients control costs and meet production targets without having to buy their own fleet.",
     ],
   },
   {
     slug: "about",
-    title: "About Trends",
-    eyebrow: "Trends Contracting Africa",
-    lead: "Integrating Engineering & Contracting Solutions",
+    title: "About Trends Africa",
+    eyebrow: "Who we are",
+    lead: "Contracting, Construction & Mining solutions",
     photo: "crew" as PhotoKey,
     paragraphs: [
-      "Trends Contracting Africa is a performance based African Contracting Firm that specialises in Industrial Process Designs, Logistics, Mining, Construction, Plant and Equipment Hire, Civil Works and Earthworks.",
-      "In particular, we add value for our clients and stakeholders by creating a strategic shift in the way organisations manage their business and, ultimately, by reducing costs without adversely affecting the quality and quantity of output.",
-      "As a result, partnering with Trends Contracting Africa has allowed businesses to refocus resources on their core and achieve the desired production levels, quality, cost and strategic intents. In addition, it is our mandate to minimise low volume risk by adopting functions that depend heavily on fixed investment equipment and relieve businesses from spending large amounts of capital.",
-      "Today, the business is part of Trends Group, alongside Trends-Earth Resources and Trends Construction. Above all, every company in the group works to the safety and quality standards expected in Zimbabwe’s construction industry.",
+      "Trends Africa is a performance based African Contracting, Construction and Mining Firm that specialises in Industrial Process Designs, Logistics, Mining, Construction, Plant and Equipment Hire, Civil Works and Earthworks. Value addition to our clients and stakeholders is mainly through creating a strategic shift in the way organisations manage their business and ultimately cost reduction without adversely affecting quality and quantity of output.",
+      "Partnering Trends Africa has allowed businesses to refocus resources on their core and achieve the desired production levels, quality, cost, and strategic intents. It is our mandate to minimize low volume risk by adopting functions that depend heavily on fixed investment equipment and relieve businesses from spending large amounts of capital.",
     ],
   },
-  {
-    slug: "mission-vision-values",
-    title: "Mission, Vision & Values",
-    eyebrow: "Who we are",
-    lead: "Trending Efficiencies. The purpose and principles behind every Trends company.",
-    photo: "crewWomen" as PhotoKey,
-    paragraphs: [
-      "Trends began in 2023 as a contracting business, supplying plant and equipment and delivering civil works and roads. As demand grew, we added specialised companies: Trends-Earth Resources for mining and exploration, and Trends Construction for building and development.",
-      "Today, the three companies work under one leadership team from offices in Harare and Gaborone, guided by the same vision, mission and values.",
-      "Our mission, vision and values shape how we plan work, choose equipment and treat the people we work with. As a result, clients get the same standard of service whichever Trends company they hire. In addition, every team follows the safety and quality standards expected across Zimbabwe’s construction industry.",
-    ],
-  },
-  { slug: "vision", title: "Our vision", paragraphs: ["To be a leading diversified African business group delivering infrastructure, construction and resource solutions."] },
-  { slug: "mission", title: "Our mission", paragraphs: ["To deliver safe, reliable and cost-effective services through skilled people, well-maintained equipment and disciplined project management."] },
+  { slug: "mission-vision-values", title: "Mission, Vision & Values", eyebrow: "Trends Africa", lead: "Your Vision, our Commitment", photo: "crewWomen" as PhotoKey, paragraphs: [] },
+  { slug: "vision", title: "Vision", paragraphs: ["Delivering reliable, integrated solutions that build lasting value across the region"] },
+  { slug: "mission", title: "Mission", paragraphs: ["Trending efficiencies"] },
   // Headings and header pictures of the listing pages.
-  { slug: "contact", title: "Contact us", eyebrow: "Get in touch", photo: "crewYard" as PhotoKey, lead: "Tell us what you need and where. Our team will come back to you with a quote." },
+  { slug: "contact", title: "Contact us", eyebrow: "Get in touch", photo: "crewYard" as PhotoKey, lead: "Tipper hire goes to Trends Contracting, ore haulage to Trends Earth Resources, and road or drainage projects to Trends Construction. Tell us what you need and where." },
   { slug: "news", title: "Company updates", eyebrow: "Newsroom", photo: "quarryYard" as PhotoKey },
   { slug: "team", title: "Our team", eyebrow: "Our people", photo: "quarryFleet" as PhotoKey },
   { slug: "gallery", title: "Gallery", eyebrow: "On site", photo: "quarryBlast" as PhotoKey },
   { slug: "faqs", title: "Frequently asked questions", eyebrow: "Before you hire", photo: "loaderTipper" as PhotoKey },
-  { slug: "companies", title: "Our companies", eyebrow: "Trends Group", photo: "cementPlant" as PhotoKey },
+  { slug: "companies", title: "Our companies", eyebrow: "Trends Africa", photo: "cementPlant" as PhotoKey },
 ];
 
 export const heroSlides = [
-  { label: "On site", eyebrow: "Trends Contracting · Zimbabwe", heading: "See us at work", photo: "videoPoster" as PhotoKey, videoUrl: "/site/video/trends-on-site.mp4", ctaLabel: "Explore equipment", ctaHref: "/equipment" },
-  { label: "Fleet", eyebrow: "Trends Contracting · Zimbabwe", heading: "From quarry to road", photo: "fleetLine" as PhotoKey },
-  { label: "Roads", eyebrow: "Trends Contracting · Zimbabwe", heading: "Roads built to last", photo: "roller" as PhotoKey },
-  { label: "Mining", eyebrow: "Trends-Earth Resources", heading: "Mining that keeps moving", photo: "excavatorDust" as PhotoKey },
+  { label: "On site", eyebrow: "Trends Africa", heading: "See us at work", photo: "videoPoster" as PhotoKey, videoUrl: "/site/video/trends-on-site.mp4", ctaLabel: "Explore equipment", ctaHref: "/equipment" },
+  { label: "Fleet", eyebrow: "Trends Contracting", heading: "From quarry to road", photo: "fleetLine" as PhotoKey },
+  { label: "Roads", eyebrow: "Trends Construction", heading: "Roads built to last", photo: "roller" as PhotoKey },
+  { label: "Mining", eyebrow: "Trends Earth Resources", heading: "Mining that keeps moving", photo: "excavatorDust" as PhotoKey },
   { label: "Build", eyebrow: "Trends Construction", heading: "Built from the ground up", photo: "farmPlasterFront" as PhotoKey },
 ];
 
@@ -156,13 +144,7 @@ export const stats = [
   { value: "2", label: "Countries" },
 ];
 
-export const values = [
-  ["Safety First", "Every person goes home safe. For this reason, we plan, equip and work so that no job is worth an injury."],
-  ["Integrity", "We are honest and open with clients, partners and each other, and we do what we say."],
-  ["Reliability", "Well-maintained equipment and skilled people. As a result, we deliver on time and to specification."],
-  ["Efficiency", "Trending efficiencies: careful planning and less waste for cost-effective results."],
-  ["Teamwork", "Three companies and one leadership team, working together with our clients."],
-];
+export const values = ["Collaboration", "Sustainability", "Leadership", "Brilliance", "Safety"].map((title) => [title, ""]);
 
 export const processSteps = [
   ["Strategic Planning", "Every project begins with detailed planning to ensure efficient execution and cost control."],
@@ -176,67 +158,66 @@ export const companies = [
     slug: "trends-contracting",
     name: "Trends Contracting",
     legalName: "Trends Contracting (Private) Limited",
-    tagline: "Plant hire · Industrial design · Logistics",
-    summary: "Plant & equipment hire, industrial design and logistics for construction, infrastructure and mining projects.",
+    tagline: "Plant hire · Earthworks · Logistics",
+    summary: "Plant and equipment hire, earthworks, loading and hauling, logistics, land preparation and industrial process design.",
     photo: "fleetAerial" as PhotoKey,
     logo: "s:trends-contracting-logo.webp",
     paragraphs: [
-      "Trends Contracting is the group’s contracting company and the business Trends began with in 2023. Today, it supplies plant and equipment, moves materials and supports industrial operations for clients in construction, infrastructure and mining.",
-      "As a result, clients hire well-maintained machinery and experienced operators instead of tying up large amounts of capital in equipment of their own. For example, the company has supported major projects such as the Trabablas Interchange, the Harare–Beitbridge Road and quarry hauling for the Northgate housing development.",
-      "Above all, every job follows the safety and quality standards expected across Zimbabwe’s construction industry.",
-    ],
-  },
-  {
-    slug: "trends-earth-resources",
-    name: "Trends-Earth Resources",
-    legalName: "Trends Earth Resources (Private) Limited",
-    tagline: "Mining · Drilling & blasting · Exploration",
-    summary: "Mining, mine development, drilling & blasting, ore & waste movement, mineral exploration and artisanal mining management.",
-    photo: "quarryPit" as PhotoKey,
-    logo: "s:trends-earth-resources-logo.webp",
-    paragraphs: [
-      "Trends-Earth Resources is the group’s mining and natural resources company. As demand grew, Trends added specialised companies, and Trends-Earth Resources was formed to focus on mining and exploration.",
-      "Today, it supports mine owners and operators in Zimbabwe’s mining sector from exploration through to production. In addition, it works with the group’s own equipment and under the same leadership team as Trends Contracting and Trends Construction. As a result, clients get the same focus on safe, reliable and cost-effective delivery.",
+      "Trends Contracting hires out plant and equipment, prepares sites and moves materials.",
+      "Providing reliable & efficient Plant & Equipment Hire solutions to support manufacturing, construction and mining projects of all sizes",
+      "As a result, clients hire well-maintained machinery and experienced operators instead of tying up large amounts of capital in equipment of their own.",
     ],
   },
   {
     slug: "trends-construction",
     name: "Trends Construction",
     legalName: "Trends Infrastructure (Private) Limited",
-    tagline: "Residential · Commercial · Industrial",
-    summary: "Civils and property development for residential, commercial and industrial clients.",
+    tagline: "Civil · Residential · Commercial · Industrial",
+    summary: "Trending solutions for Civil, Residential, Commercial and Industrial Projects",
     photo: "farmRoofFront" as PhotoKey,
     logo: "s:trends-construction-logo.webp",
     paragraphs: [
-      "Trends Construction is the group’s building and development company, trading under Trends Infrastructure (Private) Limited. It delivers civil works and property development for residential, commercial and industrial clients.",
-      "In addition, the company draws on the group’s own plant and equipment and the construction experience Trends has built since 2023. As a result, it can take a project from site preparation and structural works through to finishing. It also works under the same leadership team as Trends Contracting and Trends-Earth Resources.",
-      "Above all, every project follows the safety and quality standards expected across Zimbabwe’s construction industry, so clients get a finished building they can rely on.",
+      "Trends Construction builds roads, homes, commercial properties and industrial facilities.",
+      "Trending solutions for Civil, Residential, Commercial and Industrial Projects",
+    ],
+  },
+  {
+    slug: "trends-earth-resources",
+    name: "Trends Earth Resources",
+    legalName: "Trends Earth Resources (Private) Limited",
+    tagline: "Drilling & blasting · Haulage · Processing",
+    summary: "Drilling and blasting, ore and waste movement, material processing, artisanal mining support and ancillary services.",
+    photo: "loadingQuarry" as PhotoKey,
+    logo: "s:trends-earth-resources-logo.webp",
+    paragraphs: [
+      "Trends Earth Resources supports mining operations with drilling and blasting, ore and waste haulage, and material processing.",
+      "We focus on Mining Solutions covering Drilling & Blasting, Ore & Waste Movement, Material Processing and Artisinal Mining Support",
     ],
   },
 ];
 
-type ServiceSeed = { slug: string; title: string; company: string; summary: string; photo: PhotoKey; featured?: boolean; hint?: string; paragraphs?: string[]; gallery?: PhotoKey[] };
+type ServiceSeed = { slug: string; title: string; company: string; summary: string; photo: PhotoKey; featured?: boolean; draft?: boolean; hint?: string; paragraphs?: string[]; gallery?: PhotoKey[] };
 const TC = "trends-contracting";
 const TE = "trends-earth-resources";
 const TB = "trends-construction";
 
 export const services: ServiceSeed[] = [
-  { slug: "plant-hire", title: "Plant hire", company: TC, featured: true, photo: "grader", gallery: ["loader", "excavator", "backhoe"], hint: "Machine type, hours per shift and expected hire period.", summary: "Hire excavators, loaders and graders for site preparation and bulk earthworks in Zimbabwe.", paragraphs: ["A modern fleet of plant, machinery and specialised equipment for earthworks, land preparation, loading and hauling, and road works. Because every machine is well maintained, clients get maximum productivity and minimal downtime. As a result, they can scale up without the cost and risk of owning a fleet."] },
-  { slug: "logistics", title: "Logistics", company: TC, featured: true, photo: "fleetAerial", gallery: ["fleetRow", "tipping", "tipper"], hint: "Material, tonnage, loading point, delivery point and dates.", summary: "Arrange tipper transport and material deliveries for construction sites and quarries in Zimbabwe.", paragraphs: ["Flexible transport using our own tipper trucks, dump trucks and cargo trucks for aggregates, equipment and general goods. In addition, our loaders and handling equipment keep materials moving smoothly on site. Consequently, projects stay on schedule."] },
-  { slug: "civil-works", title: "Civil works", company: TB, featured: true, photo: "drilling", gallery: ["earthworks", "interchange"], hint: "Site location, scope of works and target start date.", summary: "Plan earthworks, drainage and site preparation for civil infrastructure in Zimbabwe.", paragraphs: ["Executing civil infrastructure projects with precision, safety, and efficiency."] },
-  { slug: "contract-mining", title: "Contract mining", company: TE, featured: true, photo: "excavatorDust", gallery: ["loadingQuarry", "haulRoad", "quarryPit"], hint: "Mine location, material, expected volumes and contract period.", summary: "Discuss overburden removal, excavation and material handling for mining operations in Zimbabwe.", paragraphs: ["We deliver reliable mining services including overburden removal, blasting and excavation, material hauling, and auxiliary support."] },
-  { slug: "construction", title: "Construction", company: TB, featured: true, photo: "farmRoofed", gallery: ["farmPlastered", "farmTrusses", "steelFrame", "chinhoyi"], hint: "Building type, location, drawings available and target dates.", summary: "Plan residential, commercial and industrial building works in Zimbabwe.", paragraphs: ["Providing comprehensive end-to-end construction services. From initial architectural planning and structural framing to final execution and interior finishing.", "Residential buildings and housing developments, from groundworks and structures through to finishing. Commercial buildings such as retail and office space. Industrial buildings, structures and layouts for plants, warehouses and processing facilities."] },
-  { slug: "road-stabilisation", title: "Road stabilisation", company: TC, featured: true, photo: "interchange", gallery: ["roller", "grader"], hint: "Road section, length, width and current surface condition.", summary: "Discuss pavement preparation, grading and road rehabilitation in Zimbabwe.", paragraphs: ["Delivering advanced road stabilisation solutions that are stronger and longer-lasting."] },
-  { slug: "earthworks", title: "Earthworks", company: TC, photo: "excavatorClimb", summary: "Comprehensive site preparation including bulk excavation, trenching, and land clearing for construction, infrastructure, and civil projects." },
-  { slug: "loading-and-hauling", title: "Loading & hauling", company: TC, photo: "loaderTipper", summary: "Efficient loading and on-site movement of materials using loaders and handling equipment to support smooth and continuous operations." },
-  { slug: "land-preparation", title: "Land preparation", company: TC, photo: "grader", summary: "Precision leveling, road shaping, and surface finishing to meet required specifications for construction and infrastructure works." },
-  { slug: "material-processing", title: "Material processing", company: TE, photo: "crushing", summary: "On-site reduction and sizing of mined material to meet processing, stockpiling, or transport requirements." },
-  { slug: "drilling-and-blasting", title: "Drilling & blasting", company: TE, photo: "drilling", summary: "Integrated drilling and controlled blasting operations designed to optimize rock fragmentation and improve extraction efficiency." },
-  { slug: "ore-and-waste-movement", title: "Ore & waste movement", company: TE, photo: "trucksBench", summary: "High-productivity loading and transportation of ore and waste materials using heavy-duty mining equipment." },
-  { slug: "mine-development", title: "Mine development", company: TE, photo: "quarryPit", summary: "Support for developing new and expanding mines, including site preparation, earthworks and the set-up of working areas. In this way, new pits are ready sooner." },
-  { slug: "mineral-exploration", title: "Mineral exploration", company: TE, photo: "quarryBlast", summary: "Exploration support to help clients locate and assess mineral resources. In other words, clients know what is in the ground before investing in development." },
-  { slug: "artisanal-mining-management", title: "Artisanal mining management", company: TE, photo: "quarryBlast", summary: "Management and support for artisanal mining operations. For example, we bring structure, equipment and technical support to small-scale mining." },
-  { slug: "ancillary-services", title: "Ancillary services", company: TE, photo: "quarryFleet", summary: "Comprehensive support services including equipment maintenance, fuel supply, water bowsers (dust suppression), and site support to ensure safe and efficient operations across all stages." },
+  { slug: "plant-hire", title: "Plant hire", company: TC, featured: true, photo: "grader", gallery: ["loader", "excavator", "backhoe"], hint: "Machine type, hours per shift and expected hire period.", summary: "Providing reliable & efficient Plant & Equipment Hire solutions to support manufacturing, construction and mining projects of all sizes" },
+  { slug: "logistics", title: "Logistics", company: TC, featured: true, photo: "fleetAerial", gallery: ["fleetRow", "tipping", "tipper"], hint: "Material, tonnage, loading point, delivery point and dates.", summary: "Flexible transport solutions using a diverse fleet of tipper trucks, dump trucks and cargo trucks for aggregates, equipment and general goods." },
+  { slug: "civil-works", title: "Civil works", company: TB, featured: true, photo: "drilling", gallery: ["earthworks", "interchange"], hint: "Site location, scope of works and target start date.", summary: "Roads, bridges, drainage, earthworks and stabilisation by Trends Construction.", paragraphs: ["Trends Construction delivers civil works. For road rehabilitation and ground improvement, see road stabilisation."] },
+  { slug: "contract-mining", title: "Contract mining", company: TE, featured: true, photo: "excavatorDust", gallery: ["loadingQuarry", "haulRoad", "quarryPit"], hint: "Mine location, material, expected volumes and contract period.", summary: "Drilling and blasting, ore and waste movement, material processing, artisanal mining support and ancillary services.", paragraphs: ["We focus on Mining Solutions covering Drilling & Blasting, Ore & Waste Movement, Material Processing and Artisinal Mining Support"] },
+  { slug: "construction", title: "Construction", company: TB, featured: true, photo: "farmRoofed", gallery: ["farmPlastered", "farmTrusses", "steelFrame", "chinhoyi"], hint: "Building type, location, drawings available and target dates.", summary: "Trending solutions for Civil, Residential, Commercial and Industrial Projects" },
+  { slug: "road-stabilisation", title: "Road stabilisation", company: TB, featured: true, photo: "interchange", gallery: ["roller", "grader"], hint: "Road section, length, width and current surface condition.", summary: "Discuss pavement preparation, grading and road rehabilitation in Zimbabwe.", paragraphs: ["Delivering advanced road stabilisation solutions that are stronger and longer-lasting."] },
+  { slug: "earthworks", title: "Earthworks", company: TC, photo: "excavatorClimb", summary: "Comprehensive site preparation including bulk excavation, trenching and land clearing for construction, infrastructure and civil projects" },
+  { slug: "loading-and-hauling", title: "Loading & hauling", company: TC, photo: "loaderTipper", summary: "Efficient loading and Hauling of materials on-site and offsite" },
+  { slug: "land-preparation", title: "Land preparation", company: TC, photo: "grader", summary: "Precision leveling, road shaping and surface finishing to meet required specifications for construction and infrastructure works." },
+  { slug: "material-processing", title: "Material processing", company: TE, photo: "crushing", summary: "On-site reduction and sizing of mined material to meet processing , stockpiling or transport requirements." },
+  { slug: "drilling-and-blasting", title: "Drilling & blasting", company: TE, photo: "drilling", summary: "Intergrated and controlled blasting operations designed to optimize rock fragmentation and improve extraction effieciency." },
+  { slug: "ore-and-waste-movement", title: "Ore & waste movement", company: TE, photo: "trucksBench", summary: "High-productivity loading and transportation of ore and raw materials using heavy-duty mining equipment." },
+  { slug: "mine-development", title: "Mine development", company: TE, photo: "quarryPit", summary: "Support for developing new and expanding mines, including site preparation, earthworks and the set-up of working areas. In this way, new pits are ready sooner.", draft: true },
+  { slug: "mineral-exploration", title: "Mineral exploration", company: TE, photo: "quarryBlast", summary: "Exploration support to help clients locate and assess mineral resources. In other words, clients know what is in the ground before investing in development.", draft: true },
+  { slug: "artisanal-mining-management", title: "Artisanal mining support", company: TE, photo: "quarryBlast", summary: "Support for artisanal mining operations.", paragraphs: ["Trends Earth Resources provides artisanal mining support."] },
+  { slug: "ancillary-services", title: "Ancillary services", company: TE, photo: "quarryFleet", summary: "Comprehensive support services including equipment maintenance, fuel supply, water bowsers(dust suppresion) and site support to ensure safe and effiecient operations across all stages." },
   { slug: "industrial-process-design", title: "Industrial process design", company: TC, photo: "kiln", summary: "Engineering specialized facilities and spatial layouts perfectly optimized for manufacturing plants, processing facilities, and heavy industry requirements.", paragraphs: ["We support industrial clients with the design and set-up of their process operations, from site layout to the movement of materials through a plant. In particular, the focus is on efficiency and lower costs. At the same time, output is never compromised."] },
   { slug: "paving", title: "Domestic & industrial paving", company: TB, photo: "chinhoyi", summary: "Delivering highly durable asphalt, paving, and concrete solutions tailored for both residential driveways and heavy-traffic industrial transport networks." },
 ];
@@ -259,7 +240,7 @@ export const projectCategories = ["Civil Works", "Construction", "Logistics", "M
 type ProjectSeed = { slug: string; name: string; category: string; company: string; summary: string; photo: PhotoKey; client?: string; location?: string; date?: string; completed?: boolean; featured?: boolean; services: string[]; paragraphs?: string[]; gallery?: PhotoKey[] };
 
 export const projects: ProjectSeed[] = [
-  { slug: "trabablas-interchange", name: "Trabablas Interchange", category: "Civil Works", company: TC, featured: true, completed: true, date: "2025-05-30", client: "Ministry of Transport", location: "Harare · Old Mbudzi Roundabout", summary: "Road infrastructure", photo: "interchange", gallery: ["earthworks"], services: ["civil-works", "road-stabilisation"], paragraphs: imported.cases["civil-works-trabablas-interchange"] },
+  { slug: "trabablas-interchange", name: "Trabablas Interchange", category: "Civil Works", company: TC, featured: true, completed: true, date: "2025-05-30", client: "Ministry of Transport", location: "Harare · Old Mbudzi Roundabout", summary: "Bridges, slopes and stormwater drainage", photo: "interchange", gallery: ["earthworks"], services: ["civil-works", "road-stabilisation"], paragraphs: ["As a subcontractor on the Trabablas Interchange, Trends Contracting carried out concrete works on 15 bridges, stabilised and landscaped 100,000 m² of slopes and contributed to stormwater drainage works."] },
   { slug: "farm-house", name: "Farm House", category: "Construction", company: TB, featured: true, summary: "Residential build, from foundations to plastering", photo: "farmPlastered", gallery: ["farmCrew", "farmFoundations", "farmFootprint", "farmTipper", "farmScaffold", "farmWalls", "farmWallsTop", "farmTrusses", "farmRoofFront", "farmRoofSheets", "farmRoofed", "farmPlasterFront", "farmPlasterSide", "farmHouse", "farmHouses"], services: ["construction"], paragraphs: [
     "The Farm House is a residential building project. The photographs below follow it from the ground up.",
     "Substructure: the foundation walls were set out and built and the floor areas filled inside them, with material delivered to site by tipper.",
@@ -268,26 +249,29 @@ export const projects: ProjectSeed[] = [
     "Plastering: the external walls were plastered under the completed roof.",
   ] },
   { slug: "northgate-housing-development", name: "Northgate housing development", category: "Logistics", company: TC, featured: true, summary: "Quarry tipper hire", photo: "fleetAerial", services: ["plant-hire", "logistics"], paragraphs: ["Quarry tipper hire for the Northgate housing development."] },
-  { slug: "harare-beitbridge-road", name: "Harare–Beitbridge Road", category: "Civil Works", company: TC, featured: true, location: "Transport corridor", summary: "Civil works", photo: "drilling", services: ["civil-works"], paragraphs: ["Trends Contracting supported work on the Harare–Beitbridge Road."] },
+  { slug: "harare-beitbridge-road", name: "Harare–Beitbridge Road", category: "Civil Works", company: TC, featured: true, completed: true, client: "Fossil Contracting", location: "Transport corridor", summary: "Road reclamation and widening", photo: "drilling", services: ["civil-works"], paragraphs: ["Successfully completed on time and within budget as a specialized sub-contractor for the reclaiming and widening of critical transport artery.", "Scope of works: road reclaiming, cement stabilisation, culvert construction and asphalt laying."] },
   { slug: "khaya-quarry-mine", name: "Mining – Khaya Quarry Mine", category: "Mining", company: TC, client: "Khaya", summary: "Mining support", photo: "loadingQuarry", gallery: ["excavatorDust", "haulRoad", "quarryPit"], services: ["contract-mining"], paragraphs: imported.cases.mining },
   { slug: "road-stabilisation", name: "Road stabilisation", category: "Road Stabilisation", company: TC, client: "Ministry of Transport Zimbabwe", location: "Mvuma, Hwedza, Chivi and Harare", completed: true, summary: "Highway sections", photo: "roller", services: ["road-stabilisation"], paragraphs: imported.cases["road-stabilisation"] },
   { slug: "fossil-construction", name: "Construction – Fossil", category: "Construction", company: TC, client: "Fossil", summary: "Subcontracted construction works", photo: "steelBricks", services: ["construction"], paragraphs: imported.cases["construction-fossil"] },
-  { slug: "chinhoyi-mall", name: "Construction – Chinhoyi Mall", category: "Construction", company: TB, client: "Chinhoyi Mall", location: "Chinhoyi, Zimbabwe", completed: true, date: "2025-01-01", summary: "Commercial development", photo: "chinhoyi", services: ["construction"], paragraphs: imported.cases["construction-chinhoyi-mall"] },
+  { slug: "chinhoyi-mall", name: "Chinhoyi Gandhi Mall", category: "Construction", company: TB, client: "Chinhoyi Gandhi Mall", location: "Chinhoyi, Zimbabwe", completed: true, date: "2025-01-01", summary: "Commercial development", photo: "chinhoyi", services: ["construction"], paragraphs: imported.cases["construction-chinhoyi-mall"].map((p) => p.replaceAll("Trends Contracting", "Trends Africa").replaceAll("Chinhoyi Mall", "Chinhoyi Gandhi Mall")) },
   { slug: "logistics", name: "Logistics", category: "Logistics", company: TC, location: "Zimbabwe", summary: "Haulage for industrial clients", photo: "fleetRow", services: ["logistics"], paragraphs: imported.cases.logistics },
 ];
 
 /** [slug, name, position, department, portrait file, qualifications] */
 export const team: [string, string, string, string, string, string[]][] = [
   ["alfred-ndhlebe", "Alfred Ndhlebe", "Director – Operations", "Executive Leadership", "Alfred-N.png", ["Master’s in Records & Archives Management"]],
-  ["stalin-mavave", "Stalin Mavave", "Director – Commercial", "Executive Leadership", "Stalin-M.png", ["Masters in Marketing Strategy – MSU", "Certified Chartered Marketer – CIM (UK)"]],
+  ["stalin-mavave", "Stalin Mavave", "Director – Commercial", "Executive Leadership", "Stalin-M.png", ["Master’s in Marketing Strategy – MSU", "Certified Chartered Marketer – CIM (UK)"]],
   ["tariro-blessing-manyati", "Tariro Blessing Manyati", "General Manager", "Executive Leadership", "Tariro.png", ["Bachelor of Commerce (Honours) in Accounting", "ACCA – Strategic Professional level", "Management Development Programme (MDP) – Khomotayon Consulting Services"]],
   ["anesu-hwehwe", "Anesu Hwehwe", "Mining Lead", "Technical & Operations", "Anesu.png", ["Mine Surveying Diploma", "Remote Pilot License", "GIS & Remote Sensing Certificate"]],
+  ["mercy-kunzekweguta", "Mercy Kunzekweguta", "Business Development Lead", "Technical & Operations", "Mercy.png", ["Master’s degree in Development Studies", "International Certified Scrum Master (ICSM)"]],
+  ["rangarirayi-kahari", "Rangarirayi Kahari", "Business Analyst", "Technical & Operations", "Rangarirayi.png", ["Project Management Professional (PMP)"]],
+  ["perseverance-moyo", "Perseverance Moyo", "Finance Lead", "Technical & Operations", "Perservarance.png", ["Bachelor of Accountancy Honours – University of Zimbabwe", "Member – Association of Chartered Certified Accountants (ACCA)"]],
+  ["mildred-dube", "Mildred Dube", "Human Resources Lead", "Technical & Operations", "Mildred.png", ["BSc Honours in Human Resource Management", "Diploma in Payroll and Tax Administration"]],
+  ["happymore-taadira", "Happymore Taadira", "Project Manager / Civil & Structural Engineer", "Technical & Operations", "Happymore.png", ["Degrees in Civil and Structural Engineering"]],
+  ["tatenda-natasha-kapungu", "Tatenda Natasha Kapungu", "Business Admin and QS Technician", "Technical & Operations", "Tatenda.png", ["National Diploma in Quantity Surveying"]],
+  ["dion-kanjanda", "Dion Kanjanda", "Quantity Surveyor", "Technical & Operations", "Dion.png", ["National Diploma in Quantity Surveying – Harare Polytechnic"]],
+  ["innocent-magondo", "Innocent Magondo", "Production Foreman", "Technical & Operations", "Innocent.png", ["Bachelor’s Degree in Accounting"]],
   ["alec-kudubva", "Alec Kudubva", "Senior Geologist", "Technical & Operations", "Alec.png", []],
-  ["innocent-magondo", "Innocent Magondo", "Production Foreman", "Technical & Operations", "Innocent.png", []],
-  ["mercy-kunzekweguta", "Mercy Kunzekweguta", "Business Development Supervisor", "Technical & Operations", "Mercy.png", ["Master’s degree in Developmental Studies", "International Certified Scrum Master (ICSM)"]],
-  ["tatenda-natasha-kapungu", "Tatenda Natasha Kapungu", "Business Admin & QS Technician", "Technical & Operations", "Tatenda.png", ["National Diploma in Quantity Surveying"]],
-  ["mildred-dube", "Mildred Dube", "Human Resources Practitioner", "Technical & Operations", "Mildred.png", ["BSc Honours in Human Resource Management", "Diploma in Payroll and Tax Administration"]],
-  ["perseverance-moyo", "Perseverance Moyo", "Accountant", "Technical & Operations", "Perservarance.png", ["Bachelor of Accountancy Honours – University of Zimbabwe", "Member – Association of Chartered Certified Accountants (ACCA)"]],
   ["thelma-chingombe", "Thelma Chingombe", "Administration", "Technical & Operations", "New-team-member.png", []],
 ];
 
@@ -303,9 +287,9 @@ export const clients = [
 ];
 
 export const faqs: { question: string; answer: string; publish: boolean }[] = [
-  { question: "What types of projects does Trends Contracting handle?", answer: "We specialize in construction, civil works, earthworks, road stabilization, logistics, plant hire, and industrial process support across various sectors. In addition, our sister company Trends-Earth Resources provides mining and exploration services.", publish: true },
+  { question: "What types of projects does Trends Africa handle?", answer: "Trends Contracting hires out plant and equipment, prepares sites and moves materials. Trends Construction builds roads, homes, commercial properties and industrial facilities. Trends Earth Resources supports mining operations with drilling and blasting, ore and waste haulage, and material processing.", publish: true },
   { question: "How do I request a quote for a construction project?", answer: "You can contact our team through the website, phone, or email with your project requirements. After that, we will assess your needs and provide a tailored quotation and execution plan.", publish: true },
-  { question: "Why should I choose Trends Contracting?", answer: "Because we combine skilled personnel, modern equipment, and proven industry experience, Trends Contracting Africa delivers safe, efficient, and high-quality project outcomes.", publish: true },
+  { question: "Why should I choose Trends Africa?", answer: "Because we combine skilled personnel, modern equipment, and proven industry experience, Trends Africa delivers safe, efficient, and high-quality project outcomes.", publish: true },
   { question: "Can I book a machine for a specific date?", answer: "[Answer to be supplied by Trends Contracting]", publish: false },
   { question: "How is haulage priced?", answer: "[Answer to be supplied by Trends Contracting]", publish: false },
 ];
@@ -329,6 +313,6 @@ export const galleryPhotos: PhotoKey[] = ["quarryFleet", "quarryYard", "loadingQ
 
 export const navigation = {
   HEADER: [["Home", "/"], ["About", "/about"], ["Our Services", "/services"], ["Plant & Equipment", "/equipment"], ["Projects", "/projects"], ["Newsroom", "/news"], ["Contact Us", "/contact"]],
-  SERVICE_BAR: [["Plant Hire", "/services/plant-hire"], ["Logistics", "/services/logistics"], ["Civil Works", "/services/civil-works"], ["Mining", "/services/contract-mining"], ["Construction", "/services/construction"]],
+  SERVICE_BAR: [["Trends Contracting", "/companies/trends-contracting"], ["Trends Construction", "/companies/trends-construction"], ["Trends Earth Resources", "/companies/trends-earth-resources"]],
   FOOTER: [["Our companies", "/companies"], ["Mission & values", "/about/mission-vision-values"], ["Our team", "/team"], ["Gallery", "/gallery"], ["FAQs", "/faqs"]],
 } as const;

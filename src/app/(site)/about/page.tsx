@@ -69,7 +69,7 @@ export default async function AboutPage() {
 
       {companies.length > 0 && (
         <section className="container-x py-16">
-          <SectionHeading eyebrow="Trends Group" title="Our companies" />
+          <SectionHeading eyebrow="Trends Africa" title="Our companies" />
           <div className={cn(cardGrid, "mt-8")}>
             {companies.map((c) => (
               <Card key={c.id} href={`/companies/${c.slug}`} title={c.name} text={c.summary} media={c.image} />

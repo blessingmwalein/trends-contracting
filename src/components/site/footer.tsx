@@ -27,7 +27,14 @@ export function Footer({ settings, links, logo, profile }: { settings: Record<st
             </address>
           </div>
           <div className="flex flex-col items-start gap-2 font-bold">
-            {settings.phone && <a href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`}>{settings.phone}</a>}
+            {[settings.phone, ...(settings.otherPhones?.split(",") ?? [])]
+              .map((p) => p?.trim())
+              .filter(Boolean)
+              .map((p) => (
+                <a key={p} href={`tel:${p!.replace(/[^+\d]/g, "")}`}>
+                  {p}
+                </a>
+              ))}
             {settings.email && (
               <a href={`mailto:${settings.email}`} className="break-all">
                 {settings.email}

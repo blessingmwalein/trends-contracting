@@ -5,7 +5,7 @@ import { getProjects } from "@/server/queries";
 
 export async function generateMetadata() {
   const projects = await getProjects();
-  return pageMeta({ title: "Projects", description: `Projects by Trends Group: ${projects.map((p) => p.name).join(", ")}.`, path: "/projects", image: projects[0]?.image });
+  return pageMeta({ title: "Projects", description: `Projects by Trends Africa: ${projects.map((p) => p.name).join(", ")}.`, path: "/projects", image: projects[0]?.image });
 }
 
 export default async function ProjectsPage() {

@@ -3,13 +3,13 @@ import { Card, cardGrid } from "@/components/site/ui";
 import { pageMeta } from "@/lib/metadata";
 import { getCompanies } from "@/server/queries";
 
-export const metadata = pageMeta({ title: "Our companies", description: "The companies of Trends Group.", path: "/companies" });
+export const metadata = pageMeta({ title: "Our companies", description: "The companies of Trends Africa.", path: "/companies" });
 
 export default async function CompaniesPage() {
   const companies = await getCompanies();
   return (
     <>
-      <ListingHero slug="companies" eyebrow="Trends Group" title="Our companies" />
+      <ListingHero slug="companies" eyebrow="Trends Africa" title="Our companies" />
       <div className="container-x py-16">
         <div className={cardGrid}>
           {companies.map((c) => (
