@@ -100,3 +100,15 @@ Applied: Trends Africa as the group name; vision, mission, values and service wo
 
 ### Spelling in the profile, published as written
 "Intergrated", "effieciency", "effiecient", "suppresion", "Artisinal", "processing ,", "Bacheloer", "perfomance", "competetive", "instituitions", "constraction", "Resoruce", "mantain", "succesfully", "structurall", "16years".
+
+## Filled from the 2026 company profile (31 December 2026)
+
+Added: Tongogara–Chachacha Road project; the three roads stabilised in the Trabablas work; Harare road stabilisation locations; Khaya "2023 to present"; five clients without logos (Intercrete, Ascent, Cement City, Renon Bricks, Winsten Precast).
+
+Please confirm or supply:
+
+- **Tongogara–Chachacha photo:** a company photo of a roller is used for now. Replace it with a photo of this road.
+- **Client logos:** for the five new clients.
+- **Client spellings:** the site follows each company's logo (Turnall, Yakha, Broadhaven), not the profile's "Turnal" and "Yakhah". Please correct these in the profile.
+- **Project values** (USD 88 million, 8 million, 4 million): not published. Confirm if they should be.
+- **Botswana:** page 25 of the profile shows the Botswana company was removed from the register on 1 October 2026. The site still lists Gaborone.

@@ -141,7 +141,7 @@ async function seedContent() {
     await db.project.create({
       data: {
         slug: p.slug, name: p.name, summary: p.summary, client: p.client, location: p.location, body: html(p.paragraphs) + (extras.project[p.slug] ?? ""),
-        stage: p.completed ? "COMPLETED" : "UNSPECIFIED", completionDate: p.date ? new Date(p.date) : null,
+        stage: p.completed ? "COMPLETED" : p.ongoing ? "ONGOING" : "UNSPECIFIED", completionDate: p.date ? new Date(p.date) : null,
         featured: !!p.featured, sortOrder, status: published, companyId: companyId[p.company], categoryId: projectCategory[p.category],
         imageId: await photo(p.photo), gallery: await gallery(p.gallery),
         services: { connect: p.services.map((slug) => ({ slug })) },
@@ -180,7 +180,7 @@ async function seedContent() {
 
   if (!(await db.client.count()))
     for (const [sortOrder, [name, file]] of c.clients.entries())
-      await db.client.create({ data: { name, sortOrder, logoId: await media(`s:${file}.png`, `${name} logo`) } });
+      await db.client.create({ data: { name, sortOrder, logoId: file ? await media(`s:${file}.png`, `${name} logo`) : null } });
 
   if (!(await db.faq.count()))
     await db.faq.createMany({ data: c.faqs.map(({ publish, ...f }, sortOrder) => ({ ...f, sortOrder, featured: true, status: publish ? published : ("DRAFT" as const) })) });
